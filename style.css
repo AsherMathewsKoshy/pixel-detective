@@ -1,0 +1,620 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080b10;
+    --panel: #10151c;
+    --panel-light: #151c25;
+    --border: #28333f;
+    --text: #e7edf3;
+    --muted: #84909d;
+    --accent: #67e8f9;
+    --green: #6ee7b7;
+    --red: #fb7185;
+    --yellow: #facc15;
+}
+
+body {
+    margin: 0;
+    background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+        var(--bg);
+
+    background-size: 32px 32px;
+
+    color: var(--text);
+
+    font-family:
+        "Courier New",
+        Courier,
+        monospace;
+}
+
+button {
+    font-family: inherit;
+}
+
+.game-container {
+    width: min(1100px, 94%);
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.case-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 7px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 2px;
+}
+
+.stats {
+    display: flex;
+    gap: 25px;
+}
+
+.stats div {
+    text-align: right;
+}
+
+.stats span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.stats strong {
+    font-size: 18px;
+}
+
+
+/* CASE */
+
+.case-panel {
+    margin-top: 30px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 25px;
+
+    position: relative;
+}
+
+.case-panel::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: var(--accent);
+}
+
+.case-header {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+#difficulty {
+    color: var(--yellow);
+}
+
+.case-panel h2 {
+    margin: 18px 0 10px;
+
+    font-size: 26px;
+}
+
+.case-panel p {
+    color: #aab4be;
+
+    line-height: 1.7;
+
+    max-width: 800px;
+}
+
+
+/* SECTION */
+
+section {
+    margin-top: 30px;
+}
+
+.section-title {
+    display: flex;
+    gap: 12px;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    margin-bottom: 14px;
+
+    color: var(--muted);
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+
+/* SUSPECTS */
+
+.suspects {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.suspect {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 20px;
+
+    transition:
+        transform 0.15s,
+        border-color 0.15s;
+}
+
+.suspect:hover {
+    transform: translateY(-3px);
+
+    border-color: #486174;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--panel-light);
+
+    border: 1px solid var(--border);
+
+    font-size: 22px;
+
+    margin-bottom: 15px;
+}
+
+.suspect h3 {
+    margin: 0 0 5px;
+
+    font-size: 17px;
+}
+
+.suspect .role {
+    color: var(--accent);
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.suspect p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    margin-bottom: 0;
+}
+
+
+/* CLUES */
+
+.clues {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+.clue {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+.clue:hover {
+    border-color: var(--accent);
+
+    background: var(--panel-light);
+}
+
+.clue-number {
+    min-width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border);
+
+    color: var(--accent);
+
+    font-size: 12px;
+}
+
+.clue h3 {
+    margin: 0 0 5px;
+
+    font-size: 14px;
+}
+
+.clue p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* ACCUSATION */
+
+.accusation-panel {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 22px;
+
+    margin-bottom: 25px;
+}
+
+.instruction {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 0;
+}
+
+.accusation-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.accuse {
+    flex: 1;
+
+    min-width: 180px;
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+
+    background: var(--panel-light);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+.accuse:hover {
+    border-color: var(--accent);
+
+    color: var(--accent);
+}
+
+
+/* MESSAGE */
+
+.message {
+    padding: 17px;
+
+    border: 1px solid;
+
+    margin-bottom: 25px;
+
+    line-height: 1.6;
+
+    font-size: 13px;
+}
+
+.message.success {
+    border-color: var(--green);
+
+    color: var(--green);
+
+    background: rgba(110, 231, 183, 0.05);
+}
+
+.message.error {
+    border-color: var(--red);
+
+    color: var(--red);
+
+    background: rgba(251, 113, 133, 0.05);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+
+    padding-top: 18px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+footer button {
+    border: 1px solid var(--border);
+
+    background: transparent;
+
+    color: var(--muted);
+
+    padding: 8px 12px;
+
+    cursor: pointer;
+}
+
+footer button:hover {
+    color: var(--accent);
+
+    border-color: var(--accent);
+}
+
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    padding: 20px;
+}
+
+.modal-box {
+    width: min(500px, 100%);
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 30px;
+
+    position: relative;
+
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+}
+
+.close {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    background: transparent;
+
+    border: 0;
+
+    color: var(--muted);
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.modal-tag {
+    color: var(--accent);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+.modal-box h2 {
+    margin: 15px 0;
+}
+
+.modal-box p {
+    color: #aeb8c2;
+
+    line-height: 1.8;
+
+    font-size: 13px;
+}
+
+.primary-button {
+    background: var(--accent);
+
+    color: #061016;
+
+    border: 0;
+
+    padding: 13px 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    opacity: 0.85;
+}
+
+
+/* GAME OVER */
+
+.overlay {
+    position: fixed;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(0,0,0,0.85);
+
+    padding: 20px;
+}
+
+.gameover-box {
+    text-align: center;
+
+    width: min(500px, 100%);
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 40px;
+}
+
+.gameover-box h2 {
+    font-size: 38px;
+
+    margin: 15px 0;
+}
+
+.gameover-box p {
+    color: var(--muted);
+}
+
+.final-score {
+    margin: 30px 0;
+}
+
+.final-score span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+.final-score strong {
+    display: block;
+
+    font-size: 45px;
+
+    margin-top: 8px;
+
+    color: var(--accent);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .stats {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+    .stats div {
+        text-align: left;
+    }
+
+    .suspects {
+        grid-template-columns: 1fr;
+    }
+
+    .clues {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        gap: 15px;
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+}
